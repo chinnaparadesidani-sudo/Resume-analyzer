@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Review Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F3EC;
+    --paper-raised:#FCFAF5;
+    --ink:#22201B;
+    --ink-soft:#5B564C;
+    --line:#D8D2C2;
+    --red:#B23A2E;
+    --red-soft:#E7CFC9;
+    --sage:#4F6B4A;
+    --sage-soft:#DEE6D8;
+    --amber:#A8721E;
+    --amber-soft:#F0E1C6;
+    --stage-1:#2C2820;
+    --stage-2:#14120E;
+    --stage-text:#F1EDE3;
+    --stage-text-soft:#B6AF9C;
+    --stage-accent:#E28770;
+  }
+  *{box-sizing:border-box;}
+  html,body{min-height:100%;}
+  body{
+    margin:0;
+    background:radial-gradient(ellipse at 50% 12%, var(--stage-1) 0%, var(--stage-2) 78%) fixed;
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:48px 24px 80px;}
+
+  .masthead{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    border-bottom:2px solid rgba(199,156,122,0.35);
+    padding-bottom:18px;margin-bottom:8px;
+  }
+  .masthead h1{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:34px;
+    margin:0;
+    letter-spacing:-0.01em;
+    color:var(--stage-text);
+    text-shadow:0 0 26px rgba(216,132,111,0.22);
+  }
+  .masthead .kicker{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--stage-text-soft);
+  }
+  .masthead .date{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--stage-text-soft);
+  }
+
+  .intro{font-size:14.5px;color:var(--stage-text-soft);margin:14px 0 32px;max-width:640px;line-height:1.6;}
+
+  .desk{display:grid;grid-template-columns:1fr;gap:16px;}
+  @media(min-width:720px){ .desk{grid-template-columns:1fr 1fr;} }
+
+  .sheet{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    padding:20px 20px 16px;
+    position:relative;
+    box-shadow:0 14px 34px rgba(0,0,0,0.4);
+  }
+  .sheet::before{
+    content:'';position:absolute;top:0;right:0;
+    width:0;height:0;
+    border-style:solid;
+    border-width:0 22px 22px 0;
+    border-color:transparent var(--stage-2) transparent transparent;
+    box-shadow:-1px 1px 2px rgba(0,0,0,0.3);
+  }
+  .sheet label{
+    display:block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+  }
+  .sheet textarea{
+    width:100%;
+    min-height:220px;
+    border:none;
+    resize:vertical;
+    background:transparent;
+    font-family:'Inter',sans-serif;
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--ink);
+    outline:none;
+    padding:0;
+  }
+  .sheet textarea::placeholder{color:#A8A296;}
+
+  .tabs{display:flex;gap:2px;margin-bottom:14px;}
+  .tab-btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+    background:none;border:none;border-bottom:2px solid var(--line);
+    color:var(--ink-soft);cursor:pointer;
+    padding:0 0 8px;margin-right:20px;
+  }
+  .tab-btn.active{color:var(--ink);border-bottom-color:var(--red);}
+
+  .pdf-drop{
+    min-height:220px;
+    border:1.5px dashed var(--line);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;cursor:pointer;
+    padding:20px;color:var(--ink-soft);
+    transition:border-color 0.15s ease, background 0.15s ease;
+  }
+  .pdf-drop:hover, .pdf-drop.drag{border-color:var(--red);background:rgba(178,58,46,0.04);}
+  .pdf-drop .pdf-title{font-family:'Fraunces',serif;font-size:16px;color:var(--ink);margin-bottom:6px;}
+  .pdf-drop .pdf-hint{font-size:12.5px;line-height:1.5;}
+  .pdf-drop .pdf-file{
+    margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:12px;
+    color:var(--red);word-break:break-all;
+  }
+  .pdf-clear{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);
+    background:none;border:none;text-decoration:underline;cursor:pointer;
+    margin-top:10px;padding:0;
+  }
+
+  .jd-toggle{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--red);
+    background:none;border:none;cursor:pointer;
+    padding:0;margin:6px 0 0;
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+
+  .actions{
+    display:flex;align-items:center;gap:16px;
+    margin:28px 0 8px;
+  }
+  .stamp-btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--paper);
+    background:var(--ink);
+    border:1px solid rgba(255,255,255,0.14);
+    padding:14px 26px;
+    cursor:pointer;
+    box-shadow:0 10px 26px rgba(0,0,0,0.4);
+    transition:transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .stamp-btn:hover{background:var(--red);box-shadow:0 10px 30px rgba(178,58,46,0.45);}
+  .stamp-btn:active{transform:scale(0.97);}
+  .stamp-btn:disabled{background:#B8B3A6;cursor:progress;}
+
+  .status{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--stage-text-soft);}
+  .error-box{
+    margin-top:20px;padding:14px 16px;
+    border:1px solid var(--red);
+    background:var(--red-soft);
+    color:#5A1E17;
+    font-size:13.5px;
+    box-shadow:0 10px 26px rgba(0,0,0,0.35);
+  }
+
+  .results{
+    margin-top:48px;display:none;
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    padding:28px 28px 12px;
+    box-shadow:0 16px 40px rgba(0,0,0,0.4);
+  }
+  .results.show{display:block;}
+
+  .result-head{
+    display:flex;align-items:center;gap:24px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:20px;margin-bottom:28px;
+  }
+  .stamp{
+    flex-shrink:0;
+    width:96px;height:96px;border-radius:50%;
+    border:3px solid var(--red);
+    color:var(--red);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    transform:rotate(-8deg);
+    font-family:'JetBrains Mono',monospace;
+    line-height:1;
+  }
+  .stamp .num{font-size:30px;font-weight:700;}
+  .stamp .of{font-size:10px;letter-spacing:0.08em;margin-top:2px;}
+  .result-head .who h2{
+    font-family:'Fraunces',serif;font-weight:500;font-size:26px;margin:0 0 6px;
+  }
+  .result-head .who p{margin:0;color:var(--ink-soft);font-size:14px;line-height:1.55;max-width:520px;}
+
+  .annot{
+    display:grid;grid-template-columns:110px 1fr;gap:20px;
+    padding:18px 0;border-top:1px dashed var(--line);
+  }
+  .annot:first-of-type{border-top:none;}
+  .annot .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+    padding-top:2px;
+  }
+  .tag.strengths{color:var(--sage);}
+  .tag.weaknesses{color:var(--amber);}
+  .tag.match{color:var(--red);}
+  .tag.suggest{color:var(--ink);}
+
+  .annot ul{margin:0;padding-left:18px;}
+  .annot li{margin-bottom:7px;font-size:14px;line-height:1.55;}
+  .annot p{margin:0 0 8px;font-size:14px;line-height:1.6;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+  .chip{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;padding:3px 9px;border:1px solid;
+  }
+  .chip.have{border-color:var(--sage);color:var(--sage);background:var(--sage-soft);}
+  .chip.miss{border-color:var(--amber);color:var(--amber);background:var(--amber-soft);}
+
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:26px;}
+  .fact{border:1px solid var(--line);padding:12px 14px;background:var(--paper-raised);}
+  .fact .flabel{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px;}
+  .fact .fval{font-size:13px;line-height:1.5;}
+
+  .dev-credit{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:0.08em;text-transform:none;
+    color:var(--stage-accent);margin-left:8px;
+  }
+
+  .main-app{opacity:0;transition:opacity 0.7s ease;}
+  .main-app.show{opacity:1;}
+
+  @keyframes revealUp{
+    from{opacity:0;transform:translateY(14px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes drawLine{ to{ transform:scaleX(1); } }
+
+  .intro-screen{
+    position:fixed;inset:0;z-index:100;
+    background:radial-gradient(ellipse at 50% 40%, var(--stage-1) 0%, var(--stage-2) 72%);
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;
+    transition:opacity 0.6s ease;
+  }
+  .intro-screen.fade-out{opacity:0;pointer-events:none;}
+  .intro-inner{max-width:600px;text-align:center;}
+  .intro-eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;
+    letter-spacing:0.18em;text-transform:uppercase;
+    color:#C79C7A;opacity:0;animation:revealUp 0.8s ease forwards;animation-delay:0.15s;
+  }
+  .intro-rule{
+    width:56px;height:2px;background:var(--red);margin:16px auto 0;
+    transform-origin:left;transform:scaleX(0);
+    animation:drawLine 0.6s ease forwards;animation-delay:0.35s;
+  }
+  .intro-title{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:500;
+    font-size:clamp(30px,5vw,50px);line-height:1.18;color:var(--paper);
+    margin:22px 0 16px;opacity:0;animation:revealUp 0.9s ease forwards;animation-delay:0.5s;
+  }
+  .intro-dev{
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+    color:#D8846F;margin:0 0 22px;
+    opacity:0;animation:revealUp 0.9s ease forwards;animation-delay:0.85s;
+  }
+  .intro-dev strong{color:#F0B7A4;font-weight:500;}
+  .intro-body{
+    font-size:15.5px;line-height:1.75;color:#C9C4B8;
+    max-width:460px;margin:0 auto 36px;
+    opacity:0;animation:revealUp 0.9s ease forwards;animation-delay:1.15s;
+  }
+  .intro-next{
+    font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;
+    letter-spacing:0.08em;text-transform:uppercase;
+    background:transparent;color:var(--paper);
+    border:1.5px solid #6E6656;
+    padding:13px 30px;cursor:pointer;
+    opacity:0;animation:revealUp 0.9s ease forwards;animation-delay:1.45s;
+    transition:border-color 0.15s ease,color 0.15s ease,background 0.15s ease;
+  }
+  .intro-next:hover{border-color:var(--red);color:var(--paper);background:rgba(178,58,46,0.18);}
+  .intro-next:active{transform:scale(0.97);}
+</style>
+</head>
+<body>
+
+<div class="intro-screen" id="introScreen">
+  <div class="intro-inner">
+    <div class="intro-eyebrow">Resume review desk</div>
+    <div class="intro-rule"></div>
+    <h1 class="intro-title">Welcome to<br>Resume Analyzer</h1>
+    <p class="intro-dev">Developed by <strong>Mr C. Babu</strong></p>
+    <p class="intro-body">Here you can check your strengths and weaknesses — and move accordingly.</p>
+    <button type="button" class="intro-next" id="introNextBtn">Next →</button>
+  </div>
+</div>
+
+<div class="wrap main-app" id="mainApp">
+
+  <div class="masthead">
+    <div>
+      <div class="kicker">Resume review desk<span class="dev-credit">— by Mr C. Babu</span></div>
+      <h1>The Editor's Read</h1>
+    </div>
+    <div class="date" id="today"></div>
+  </div>
+  <p class="intro">Paste a resume or upload it as a PDF below. Add a job description if you want it graded against a specific role. The desk reads it once and marks it up — strengths, gaps, and what to fix first.</p>
+
+  <div class="desk">
+    <div class="sheet">
+      <label>Resume</label>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabPaste">Paste text</button>
+        <button type="button" class="tab-btn" id="tabPdf">Upload PDF</button>
+      </div>
+      <textarea id="resumeInput" placeholder="Paste the full resume text here..."></textarea>
+      <div class="pdf-drop" id="pdfDrop" style="display:none;">
+        <div class="pdf-title">Drop a resume PDF here</div>
+        <div class="pdf-hint">or click to browse. One file, up to 3MB.</div>
+        <div class="pdf-file" id="pdfFileName"></div>
+        <button type="button" class="pdf-clear" id="pdfClear" style="display:none;">Remove file</button>
+        <input type="file" id="pdfInput" accept="application/pdf" style="display:none;">
+      </div>
+    </div>
+    <div class="sheet">
+      <label for="jdInput">Job description (optional)</label>
+      <textarea id="jdInput" placeholder="Paste a job description to score this resume against it..."></textarea>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="stamp-btn" id="analyzeBtn">Review resume</button>
+    <span class="status" id="statusText"></span>
+  </div>
+
+  <div id="errorBox" style="display:none;" class="error-box"></div>
+
+  <div class="results" id="results">
+    <div class="result-head">
+      <div class="stamp"><span class="num" id="scoreNum">-</span><span class="of">OUT OF 10</span></div>
+      <div class="who">
+        <h2 id="candName">Candidate</h2>
+        <p id="candSummary"></p>
+      </div>
+    </div>
+
+    <div class="facts" id="factsGrid"></div>
+
+    <div class="annot">
+      <div class="tag strengths">Strengths</div>
+      <ul id="strengthsList"></ul>
+    </div>
+    <div class="annot">
+      <div class="tag weaknesses">Gaps</div>
+      <ul id="weaknessesList"></ul>
+    </div>
+    <div class="annot" id="matchBlock" style="display:none;">
+      <div class="tag match">Job match</div>
+      <div>
+        <p id="matchNotes"></p>
+        <div class="chips" id="chipsHave"></div>
+        <div class="chips" id="chipsMiss"></div>
+      </div>
+    </div>
+    <div class="annot">
+      <div class="tag suggest">Next steps</div>
+      <ul id="suggestList"></ul>
+    </div>
+  </div>
+
+</div>
+
+<script>
+document.getElementById('today').textContent = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+
+// --- Intro screen transition ---
+const introScreen = document.getElementById('introScreen');
+const mainApp = document.getElementById('mainApp');
+const introNextBtn = document.getElementById('introNextBtn');
+
+introNextBtn.addEventListener('click', () => {
+  introScreen.classList.add('fade-out');
+  requestAnimationFrame(() => mainApp.classList.add('show'));
+  setTimeout(() => { introScreen.style.display = 'none'; }, 650);
+});
+
+const analyzeBtn = document.getElementById('analyzeBtn');
+const statusText = document.getElementById('statusText');
+const errorBox = document.getElementById('errorBox');
+const results = document.getElementById('results');
+
+function esc(s){
+  const d = document.createElement('div');
+  d.textContent = s == null ? '' : String(s);
+  return d.innerHTML;
+}
+
+function fillList(ulId, items){
+  const ul = document.getElementById(ulId);
+  ul.innerHTML = '';
+  (items || []).forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = item;
+    ul.appendChild(li);
+  });
+  if(!items || items.length === 0){
+    const li = document.createElement('li');
+    li.textContent = 'Nothing notable found here.';
+    li.style.color = 'var(--ink-soft)';
+    ul.appendChild(li);
+  }
+}
+
+function renderFacts(data){
+  const grid = document.getElementById('factsGrid');
+  grid.innerHTML = '';
+  const rows = [
+    ['Education', (data.education||[]).join('; ') || '—'],
+    ['Skills', (data.skills||[]).join(', ') || '—'],
+    ['Experience', (data.experience||[]).join('; ') || '—'],
+    ['Projects', (data.projects||[]).join('; ') || '—']
+  ];
+  rows.forEach(([label, val]) => {
+    const div = document.createElement('div');
+    div.className = 'fact';
+    div.innerHTML = `<div class="flabel">${esc(label)}</div><div class="fval">${esc(val)}</div>`;
+    grid.appendChild(div);
+  });
+}
+
+function renderChips(containerId, items, cls){
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  (items||[]).forEach(t => {
+    const span = document.createElement('span');
+    span.className = 'chip ' + cls;
+    span.textContent = t;
+    el.appendChild(span);
+  });
+}
+
+// --- Tab + PDF upload handling ---
+let mode = 'paste'; // 'paste' | 'pdf'
+let pdfBase64 = null;
+let pdfFileName = null;
+
+const tabPaste = document.getElementById('tabPaste');
+const tabPdf = document.getElementById('tabPdf');
+const resumeTextarea = document.getElementById('resumeInput');
+const pdfDrop = document.getElementById('pdfDrop');
+const pdfInput = document.getElementById('pdfInput');
+const pdfFileNameEl = document.getElementById('pdfFileName');
+const pdfClearBtn = document.getElementById('pdfClear');
+
+function setMode(next){
+  mode = next;
+  tabPaste.classList.toggle('active', mode === 'paste');
+  tabPdf.classList.toggle('active', mode === 'pdf');
+  resumeTextarea.style.display = mode === 'paste' ? 'block' : 'none';
+  pdfDrop.style.display = mode === 'pdf' ? 'flex' : 'none';
+}
+tabPaste.addEventListener('click', () => setMode('paste'));
+tabPdf.addEventListener('click', () => setMode('pdf'));
+
+pdfDrop.addEventListener('click', (e) => {
+  if(e.target !== pdfClearBtn) pdfInput.click();
+});
+pdfDrop.addEventListener('dragover', (e) => { e.preventDefault(); pdfDrop.classList.add('drag'); });
+pdfDrop.addEventListener('dragleave', () => pdfDrop.classList.remove('drag'));
+pdfDrop.addEventListener('drop', (e) => {
+  e.preventDefault();
+  pdfDrop.classList.remove('drag');
+  if(e.dataTransfer.files && e.dataTransfer.files[0]) handlePdfFile(e.dataTransfer.files[0]);
+});
+pdfInput.addEventListener('change', (e) => {
+  if(e.target.files && e.target.files[0]) handlePdfFile(e.target.files[0]);
+});
+pdfClearBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  pdfBase64 = null;
+  pdfFileName = null;
+  pdfInput.value = '';
+  pdfFileNameEl.textContent = '';
+  pdfClearBtn.style.display = 'none';
+});
+
+function handlePdfFile(file){
+  if(file.type !== 'application/pdf'){
+    errorBox.textContent = 'Please upload a PDF file.';
+    errorBox.style.display = 'block';
+    return;
+  }
+  if(file.size > 3 * 1024 * 1024){
+    errorBox.textContent = 'That PDF is over 3MB, which is too large for this server function to relay. Try a smaller file or paste the text instead.';
+    errorBox.style.display = 'block';
+    return;
+  }
+  errorBox.style.display = 'none';
+  pdfFileName = file.name;
+  const reader = new FileReader();
+  reader.onload = () => {
+    pdfBase64 = reader.result.split(',')[1];
+    pdfFileNameEl.textContent = pdfFileName;
+    pdfClearBtn.style.display = 'inline-block';
+  };
+  reader.onerror = () => {
+    errorBox.textContent = 'Could not read that PDF. Try again.';
+    errorBox.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+async function callClaude(messageContent){
+  // 1) Try our own serverless endpoint (works once deployed on Vercel, keeps the API key server-side).
+  try{
+    const r = await fetch('/api/analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ content: messageContent })
+    });
+    const ct = r.headers.get('content-type') || '';
+    if(ct.includes('application/json')){
+      const data = await r.json();
+      if(!r.ok) throw new Error(data.error || ('Server returned ' + r.status));
+      return data;
+    }
+    throw new Error('no-local-endpoint');
+  }catch(localErr){
+    // 2) Fall back to calling Anthropic directly. This path is what makes the
+    // Claude.ai artifact preview work, since claude.ai proxies this call and
+    // injects the API key automatically. It will not work on a plain deployed
+    // site with no backend, since browsers can't hold a secret API key safely.
+    const r2 = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: messageContent }]
+      })
+    });
+    if(!r2.ok){
+      const errData = await r2.json().catch(() => ({}));
+      throw new Error(errData?.error?.message || ('Request failed (' + r2.status + ')'));
+    }
+    return await r2.json();
+  }
+}
+
+async function analyze(){
+  const resume = resumeTextarea.value.trim();
+  const jd = document.getElementById('jdInput').value.trim();
+  errorBox.style.display = 'none';
+  results.classList.remove('show');
+
+  if(mode === 'paste' && !resume){
+    errorBox.textContent = 'Paste resume text before requesting a review.';
+    errorBox.style.display = 'block';
+    return;
+  }
+  if(mode === 'pdf' && !pdfBase64){
+    errorBox.textContent = 'Upload a resume PDF before requesting a review.';
+    errorBox.style.display = 'block';
+    return;
+  }
+
+  analyzeBtn.disabled = true;
+  statusText.textContent = 'Reading the resume…';
+
+  const schemaPrompt = `You are an expert technical recruiter and resume reviewer. Analyze the resume ${mode === 'pdf' ? 'attached to this message' : 'below'}${jd ? ' against the JOB DESCRIPTION' : ''}.
+
+Respond with ONLY a raw JSON object (no markdown fences, no preamble, no commentary) matching exactly this shape:
+{
+  "name": "candidate name, or 'Candidate' if not findable",
+  "summary": "2-3 sentence overview of who they are and their level",
+  "education": ["short education entries"],
+  "skills": ["key skills, short"],
+  "experience": ["short highlights of work experience, one per role or notable achievement"],
+  "projects": ["short project highlights, if any"],
+  "strengths": ["specific strengths, each one short sentence"],
+  "weaknesses": ["specific weaknesses or missing elements, each one short sentence"],
+  "job_match": ${jd ? `{"matched_skills": ["skills/requirements the resume satisfies"], "missing_skills": ["requirements from the JD the resume does not show"], "notes": "1-2 sentence overall fit assessment"}` : 'null'},
+  "score": <integer 1-10 job readiness score>,
+  "score_reason": "one short sentence justifying the score",
+  "suggestions": ["specific, actionable improvement steps, each short"]
+}
+${mode === 'paste' ? `\nRESUME:\n"""\n${resume}\n"""` : ''}
+${jd ? `\nJOB DESCRIPTION:\n"""\n${jd}\n"""` : ''}`;
+
+  const messageContent = mode === 'pdf'
+    ? [
+        { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: pdfBase64 } },
+        { type: 'text', text: schemaPrompt }
+      ]
+    : schemaPrompt;
+
+  try{
+    const data = await callClaude(messageContent);
+
+    const textBlocks = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n');
+    const cleaned = textBlocks.replace(/```json|```/g, '').trim();
+
+    let parsed;
+    try{
+      parsed = JSON.parse(cleaned);
+    }catch(e){
+      throw new Error('Could not parse the analysis. Try again.');
+    }
+
+    statusText.textContent = 'Review complete.';
+    renderResults(parsed, !!jd);
+  }catch(err){
+    errorBox.textContent = err.message || 'Something went wrong during analysis.';
+    errorBox.style.display = 'block';
+    statusText.textContent = '';
+  }finally{
+    analyzeBtn.disabled = false;
+  }
+}
+
+function renderResults(d, hasJD){
+  document.getElementById('candName').textContent = d.name || 'Candidate';
+  document.getElementById('candSummary').textContent = d.summary || '';
+  document.getElementById('scoreNum').textContent = (d.score != null ? d.score : '-');
+
+  renderFacts(d);
+  fillList('strengthsList', d.strengths);
+  fillList('weaknessesList', d.weaknesses);
+  fillList('suggestList', d.suggestions);
+
+  const matchBlock = document.getElementById('matchBlock');
+  if(hasJD && d.job_match){
+    matchBlock.style.display = 'grid';
+    document.getElementById('matchNotes').textContent = d.job_match.notes || '';
+    renderChips('chipsHave', d.job_match.matched_skills, 'have');
+    renderChips('chipsMiss', d.job_match.missing_skills, 'miss');
+  }else{
+    matchBlock.style.display = 'none';
+  }
+
+  if(d.score_reason){
+    statusText.textContent = d.score_reason;
+  }
+
+  results.classList.add('show');
+}
+
+analyzeBtn.addEventListener('click', analyze);
+</script>
+</body>
+</html>
